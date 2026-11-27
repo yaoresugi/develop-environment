@@ -9,13 +9,15 @@ Personal, reusable Codex workflows in the Agent Skills format.
 - `review-and-fix` — coordinates independent review, validates findings, fixes confirmed defects, and verifies the repairs. Includes a review protocol for environments without an installed `review-agent` skill.
 - `project-start-guide` — guides users from capability requirements to class and function design, records unresolved decisions, and adds implementation checks to a project's `AGENTS.md` using a bundled template.
 - `skill-examiner` — compares a skill's task outcomes with a skill-free baseline and evaluates the evidence.
+- `test-case-design` — maps requirements to preexisting checks and selects new cases that detect distinct regressions before tests are written.
+- `test-redundancy-audit` — compares an existing test inventory with its assertions and identifies cases that can be removed or combined while preserving checks.
 
 ## Install
 
 With Node.js and `npx` available, install one or more skills with:
 
 ```sh
-npx skills add yaoresugi/develop-environment --skill code-understanding-guide --skill human-review-guide --skill review-and-fix --skill project-start-guide --skill skill-examiner
+npx skills add yaoresugi/develop-environment --skill code-understanding-guide --skill human-review-guide --skill review-and-fix --skill project-start-guide --skill skill-examiner --skill test-case-design --skill test-redundancy-audit
 ```
 
 To install only the review workflow:
