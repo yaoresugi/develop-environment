@@ -34,6 +34,20 @@ expansion. Local fixes and relevant verification are part of this workflow. Foll
 existing authorization for commits, push, PR comments, merge, and deployment; invoking
 this skill alone does not authorize those actions.
 
+## Set the review and repair threshold
+
+The orchestrator owns the stopping decision. Before delegating, identify which
+failures would prevent delivery of the requested change. Consider the affected
+workflows, the consequence and plausibility of each failure, and the user's
+stated priorities. A full initial review can return zero findings.
+
+Use that threshold when deciding what to fix. A finding warrants a repair round
+when there is concrete evidence of an in-scope failure and fixing it makes a
+material difference to the requested outcome. Include supported failures with
+serious consequences even when they are unlikely. Defer cosmetic preferences,
+speculative cases, and optional improvements. A severity label alone does not
+determine whether to continue.
+
 ## Delegate an independent review
 
 Read [references/review-protocol.md](references/review-protocol.md) for the review
@@ -63,7 +77,8 @@ Give extra scrutiny to changed paths with serious failure consequences, such as 
 authorization, external actions, concurrency, or lifecycle cleanup. Do not edit files or
 delegate further. Return actionable
 findings with severity, file/line, affected scenario, and code evidence. Also report
-material verification gaps and the scope actually inspected. No qualifying defects is a valid result.
+material verification gaps and the scope actually inspected. Focus on concrete
+failures that affect delivery of the stated requirements. No qualifying defects is a valid result.
 ```
 
 Supply raw requirements and artifacts, without the author's reasoning, expected
@@ -79,8 +94,9 @@ that uninspected code was reviewed. Report scope omissions instead of implying f
 ## Validate and repair
 
 Check each finding against the requirements, code, and affected execution path.
-Classify it as confirmed, unsupported, or requiring a product decision. Fix confirmed
-defects locally within the agreed target, taking the smallest coherent approach.
+Classify it as confirmed, unsupported, or requiring a product decision. Apply the
+review threshold to confirmed findings and fix those that meet it. Take the
+smallest coherent approach.
 Explain discarded findings briefly rather than implementing every suggestion.
 Continue with independent fixes when one finding needs a user decision.
 
@@ -95,16 +111,22 @@ or actual-environment checks according to the affected path; mocked callbacks ca
 establish native focus behavior, real audio timing, or other omitted effects. Do not run
 destructive or external-action tests without the necessary authorization.
 
-After repairs, obtain a fresh independent review of the updated target, including all
-repairs. Keep the requirements and original baseline fixed so a newly introduced
-problem is visible. Reuse valid check results for unchanged artifacts; repeat checks
-when edits affect what they cover.
+After repairs, obtain a fresh independent review with the full updated diff and
+the original baseline. Focus the follow-up on whether the repairs work, whether
+they caused regressions, and whether any new evidence identifies a failure that
+would prevent delivery. Reuse valid check results for unchanged artifacts and
+repeat affected checks.
 
-Finish when no confirmed actionable findings remain and relevant checks pass.
-By default, allow at most two repair rounds, each followed by independent review;
-respect a user-specified budget instead. Stop earlier if the same issue recurs without
-new evidence or progress. Report unresolved work and its reason instead of cycling
-until the reviewer agrees or claiming completion.
+Stop when relevant checks support the requested outcome and no confirmed finding
+meets the repair threshold. Residual suggestions alone do not justify another
+round. Start a further round only when new evidence or an unverified repair
+gives it a concrete purpose. Allow at most two repair rounds by default, each
+followed by independent review. Respect a user-specified budget.
+
+If the limit is reached or a finding keeps recurring without progress, report
+any material issue still open, what prevents resolution, and whether it blocks
+delivery. The orchestrator makes this decision from the evidence even when
+reviewers disagree.
 
 ## Hand off
 
