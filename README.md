@@ -12,12 +12,29 @@ Personal, reusable Codex workflows in the Agent Skills format.
 - `test-case-design` — maps requirements to preexisting checks and selects new cases that detect distinct regressions before tests are written.
 - `test-redundancy-audit` — compares an existing test inventory with its assertions and identifies cases that can be removed or combined while preserving checks.
 
+### Development workflow
+
+- `ai-development-workflow` — guides a change through the following seven stages and carries agreed decisions into the next stage.
+- `requirements-definition` — uses questions to agree on the goal, scope, constraints, and acceptance criteria.
+- `basic-design` — compares approaches and maps responsibilities, data flow, and effects on existing features.
+- `detailed-design` — defines the responsibilities, inputs, outputs, dependencies, and failure behavior needed for implementation.
+- `test-planning` — agrees on which behaviors to protect and prioritizes checks before individual test cases are designed.
+- `implementation-issue-planning` — turns the design and test plan into issues with dependencies, acceptance criteria, and integration checks.
+- `implement-agreed-design` — implements an agreed change and records its diff and verification results for the next stage.
+- `verify-and-handoff` — checks acceptance criteria and regressions through normal entry points and prepares the review handoff.
+
 ## Install
 
 With Node.js and `npx` available, install one or more skills with:
 
 ```sh
 npx skills add yaoresugi/develop-environment --skill code-understanding-guide --skill human-review-guide --skill review-and-fix --skill project-start-guide --skill skill-examiner --skill test-case-design --skill test-redundancy-audit
+```
+
+To install the complete development workflow, install the entry point and its seven stage skills together. You can also install any stage on its own.
+
+```sh
+npx skills add yaoresugi/develop-environment --skill ai-development-workflow --skill requirements-definition --skill basic-design --skill detailed-design --skill test-planning --skill implementation-issue-planning --skill implement-agreed-design --skill verify-and-handoff
 ```
 
 To install only the review workflow:
