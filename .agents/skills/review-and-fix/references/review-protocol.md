@@ -14,9 +14,12 @@ For a base-branch comparison, resolve the supplied branch or ref. When a local b
 has a configured upstream that is ahead of it, use that upstream; otherwise use the
 local branch. If the local branch cannot be resolved, try its configured upstream.
 If neither resolves, report the unavailable baseline without substituting another
-branch. Record the resolved ref and the result of `git merge-base HEAD <ref>`, then
-inspect `git diff <merge-base-sha>`. Include relevant staged, unstaged, and untracked
-changes in the requested scope. Do not compare only against the base branch's tip.
+branch. Resolve and pin the target commit (default: HEAD) and the comparison
+commit. Run `git merge-base <target-commit> <comparison-commit>` and inspect
+`git diff <merge-base-sha> <target-commit> --`. Never replace the second
+commit with the working tree for a branch-only review. In a repair round,
+inspect the same committed diff plus the explicitly scoped repair delta, including
+untracked repair files separately. Report material areas that cannot be isolated.
 
 ## Reviewer contract
 

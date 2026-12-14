@@ -21,7 +21,7 @@ Personal, reusable Codex workflows in the Agent Skills format.
 - `test-planning` — agrees on which behaviors to protect and prioritizes checks before individual test cases are designed.
 - `implementation-issue-planning` — turns the design and test plan into issues with dependencies, acceptance criteria, and integration checks.
 - `implement-agreed-design` — implements an agreed change and records its diff and verification results for the next stage.
-- `verify-and-handoff` — checks acceptance criteria and regressions through normal entry points and prepares the review handoff.
+- `verify-and-handoff` — checks acceptance criteria and regressions through normal entry points and coordinates independent review when the change is delegated through completion.
 
 ## Install
 
@@ -31,10 +31,10 @@ With Node.js and `npx` available, install one or more skills with:
 npx skills add yaoresugi/develop-environment --skill code-understanding-guide --skill human-review-guide --skill review-and-fix --skill project-start-guide --skill skill-examiner --skill test-case-design --skill test-redundancy-audit
 ```
 
-To install the complete development workflow, install the entry point and its seven stage skills together. You can also install any stage on its own.
+To install the complete development workflow, install the entry point, its seven stage skills, and `review-and-fix` for independent review. You can also install any stage on its own.
 
 ```sh
-npx skills add yaoresugi/develop-environment --skill ai-development-workflow --skill requirements-definition --skill basic-design --skill detailed-design --skill test-planning --skill implementation-issue-planning --skill implement-agreed-design --skill verify-and-handoff
+npx skills add yaoresugi/develop-environment --skill ai-development-workflow --skill requirements-definition --skill basic-design --skill detailed-design --skill test-planning --skill implementation-issue-planning --skill implement-agreed-design --skill verify-and-handoff --skill review-and-fix
 ```
 
 To install only the review workflow:
